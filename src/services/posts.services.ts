@@ -34,6 +34,6 @@ export const deletePost = async (id: number) => {
 // ------------- get user posts --------------------
 export const getUserPosts = async (userId: string | number) => {
     const response = await api.get<PostsResponse>(`/posts/userPosts/${userId}`)
-    return response.data
+    return response
 }
 
