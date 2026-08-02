@@ -16,7 +16,7 @@ export default function ProfilePage() {
     const { data, error, isLoading } = useGetUserPosts(userId);
 
     // Support both { message, data: [...] } and array structures
-    const posts =  (Array.isArray(data) ? data : []);
+    const posts = data?.data || (Array.isArray(data) ? data : []);
     const userName = posts[0]?.name || "User Profile";
 
     return (
